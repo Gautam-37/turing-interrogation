@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --bg-color: #050505;
+  --crt-green: #33ff00;
+  --crt-green-dim: rgba(51, 255, 0, 0.3);
+  --crt-green-glow: rgba(51, 255, 0, 0.6);
+  --glass-bg: rgba(10, 15, 10, 0.85);
+  --glass-border: rgba(51, 255, 0, 0.2);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--crt-green);
+  font-family: 'Courier New', Courier, monospace;
+  overflow-x: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CRT Scanline effect */
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Screen flicker animation */
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  5% { opacity: 0.85; }
+  10% { opacity: 0.95; }
+  15% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.crt {
+  animation: flicker 0.15s infinite;
+  text-shadow: 0 0 5px var(--crt-green-glow), 0 0 10px var(--crt-green-dim);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 0 10px var(--crt-green-dim);
+}
+
+.typing-cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+button.premium-btn {
+  background: transparent;
+  color: var(--crt-green);
+  border: 1px solid var(--crt-green);
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button.premium-btn:hover {
+  background: var(--crt-green);
+  color: var(--bg-color);
+  box-shadow: 0 0 15px var(--crt-green);
+}
+
+button.premium-btn:disabled {
+  border-color: #333;
+  color: #333;
+  cursor: not-allowed;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Custom scrollbar for terminal */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+  border-left: 1px solid var(--glass-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--crt-green-dim);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crt-green);
+}
